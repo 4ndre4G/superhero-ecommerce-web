@@ -1,0 +1,30 @@
+<div style="max-width: 400px; margin: 50px auto; padding: 20px; border: 1px solid #ddd; border-radius: 10px;">
+  <h2 style="text-align: center;">📝 Registro de Usuario</h2>
+  
+  <div style="margin-bottom: 15px;">
+    <label>Nombre:</label>
+    <input [(ngModel)]="nombre" type="text" style="width: 100%; padding: 8px; margin-top: 5px;" placeholder="Ej: Juan Pérez">
+  </div>
+  
+  <div style="margin-bottom: 15px;">
+    <label>Email:</label>
+    <input [(ngModel)]="email" type="email" style="width: 100%; padding: 8px; margin-top: 5px;" placeholder="ejemplo@correo.com">
+  </div>
+  
+  <div style="margin-bottom: 15px;">
+    <label>Contraseña:</label>
+    <input [(ngModel)]="password" type="password" style="width: 100%; padding: 8px; margin-top: 5px;" placeholder="******">
+  </div>
+  
+  <button (click)="onRegister()" style="width: 100%; padding: 10px; background: #4caf50; color: white; border: none; border-radius: 5px; cursor: pointer;">
+    Registrarse
+  </button>
+  
+  <div *ngIf="message" [style.color]="isError ? 'red' : 'green'" style="margin-top: 15px; text-align: center;">
+    {{ message }}
+  </div>
+  
+  <div style="text-align: center; margin-top: 15px;">
+    <a routerLink="/login">¿Ya tienes cuenta? Inicia sesión aquí</a>
+  </div>
+</div>

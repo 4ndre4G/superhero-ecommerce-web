@@ -1,0 +1,37 @@
+<div style="max-width: 500px; margin: 40px auto; padding: 20px; border: 1px solid #ddd; border-radius: 10px;">
+  <h2 style="text-align: center;">🛡️ Agregar Nuevo Superhéroe</h2>
+  
+  <div style="margin-bottom: 15px;">
+    <label>Nombre del Héroe:</label>
+    <input [(ngModel)]="heroData.nombre" type="text" style="width: 100%; padding: 8px; margin-top: 5px;" placeholder="Ej: Batman">
+  </div>
+
+  <div style="margin-bottom: 15px;">
+    <label>Superpoder:</label>
+    <input [(ngModel)]="heroData.poder" type="text" style="width: 100%; padding: 8px; margin-top: 5px;" placeholder="Ej: Inteligencia sobrehumana">
+  </div>
+
+  <div style="margin-bottom: 15px;">
+    <label>Fortaleza:</label>
+    <input [(ngModel)]="heroData.fortaleza" type="text" style="width: 100%; padding: 8px; margin-top: 5px;" placeholder="Ej: Su preparación física">
+  </div>
+
+  <div style="margin-bottom: 15px;">
+    <label>Resistencia:</label>
+    <input [(ngModel)]="heroData.resistencia" type="text" style="width: 100%; padding: 8px; margin-top: 5px;" placeholder="Ej: Alta">
+  </div>
+
+  <div style="margin-bottom: 15px;">
+    <label>Debilidad:</label>
+    <input [(ngModel)]="heroData.debilidad" type="text" style="width: 100%; padding: 8px; margin-top: 5px;" placeholder="Ej: Kryptonita">
+  </div>
+
+  <div style="margin-bottom: 15px;">
+    <label>Nombre de la Imagen (archivo en assets/images/):</label>
+    <input [(ngModel)]="heroData.imagen_url" type="text" style="width: 100%; padding: 8px; margin-top: 5px;" placeholder="Ej: Batman.png">
+  </div>
+
+  <button (click)="onSubmit()" style="width: 100%; padding: 10px; background: #4caf50; color: white; border: none; border-radius: 5px; cursor: pointer;">
+    🚀 Guardar Héroe
+  </button>
+</div>

@@ -1,0 +1,143 @@
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+}
+
+.login-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+  backdrop-filter: blur(10px);
+  padding: 40px;
+  border-radius: 30px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid rgba(255,152,0,0.3);
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 30px;
+
+  .shield-icon {
+    font-size: 3.5rem;
+    display: block;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 0 10px rgba(255,152,0,0.5));
+  }
+
+  h2 {
+    color: #ff9800;
+    margin: 10px 0;
+    font-size: 1.8rem;
+  }
+
+  p {
+    color: #ccc;
+    font-size: 0.9rem;
+  }
+}
+
+.form-group {
+  margin-bottom: 20px;
+
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #ff9800;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,152,0,0.3);
+    border-radius: 12px;
+    font-size: 1rem;
+    color: white;
+    transition: all 0.3s;
+
+    &:focus {
+      border-color: #ff9800;
+      outline: none;
+      background: rgba(255,255,255,0.15);
+    }
+
+    &::placeholder {
+      color: rgba(255,255,255,0.5);
+    }
+  }
+}
+
+.btn-login {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #ff9800, #f44336);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(255,152,0,0.3);
+  }
+
+  &:disabled {
+    background: #555;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+.error-box {
+  margin-top: 15px;
+  padding: 12px;
+  background: rgba(244,67,54,0.2);
+  color: #ff6b6b;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 0.85rem;
+  border: 1px solid rgba(244,67,54,0.3);
+}
+
+.login-footer {
+  margin-top: 25px;
+  text-align: center;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255,152,0,0.3);
+
+  p {
+    color: #ccc;
+  }
+
+  a {
+    color: #ff9800;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+
+    &:hover {
+      color: #f44336;
+      text-decoration: underline;
+    }
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

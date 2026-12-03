@@ -1,0 +1,37 @@
+<!-- Menú de navegación mejorado -->
+<nav style="background: rgba(15, 12, 41, 0.95); backdrop-filter: blur(10px); padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; border-bottom: 2px solid #ff9800; box-shadow: 0 4px 20px rgba(0,0,0,0.3);">
+  
+  <div style="display: flex; gap: 25px; flex-wrap: wrap; align-items: center;">
+    <span style="color: #ff9800; font-weight: bold; font-size: 1.3rem; margin-right: 10px; text-shadow: 0 0 10px rgba(255,152,0,0.5);">
+      🦸‍♂️ SuperHero App
+    </span>
+    <a [routerLink]="['/catalog']" style="color: white; text-decoration: none; transition: all 0.3s; padding: 8px 12px; border-radius: 8px;" onmouseover="this.style.background='#ff9800'; this.style.color='#1a1a2e';" onmouseout="this.style.background='transparent'; this.style.color='white';">🏠 Catálogo</a>
+    <a [routerLink]="['/about']" style="color: white; text-decoration: none; transition: all 0.3s; padding: 8px 12px; border-radius: 8px;" onmouseover="this.style.background='#ff9800'; this.style.color='#1a1a2e';" onmouseout="this.style.background='transparent'; this.style.color='white';">ℹ️ Sobre el Proyecto</a>
+    
+    <ng-container *ngIf="!auth.isLoggedIn()">
+      <a [routerLink]="['/login']" style="color: white; text-decoration: none; transition: all 0.3s; padding: 8px 12px; border-radius: 8px; background: linear-gradient(135deg, #ff9800, #f44336);" onmouseover="this.style.transform='scale(1.05)';" onmouseout="this.style.transform='scale(1)';">🔐 Login</a>
+      <a [routerLink]="['/user-registration']" style="color: white; text-decoration: none; transition: all 0.3s; padding: 8px 12px; border-radius: 8px; background: rgba(255,152,0,0.2); border: 1px solid #ff9800;" onmouseover="this.style.background='#ff9800'; this.style.color='#1a1a2e';" onmouseout="this.style.background='rgba(255,152,0,0.2)'; this.style.color='white';">📝 Registro</a>
+    </ng-container>
+    
+    <ng-container *ngIf="auth.isLoggedIn()">
+      <a [routerLink]="['/favoritos']" style="color: white; text-decoration: none; transition: all 0.3s; padding: 8px 12px; border-radius: 8px;" onmouseover="this.style.background='#ff9800'; this.style.color='#1a1a2e';" onmouseout="this.style.background='transparent'; this.style.color='white';">⭐ Favoritos</a>
+      <a [routerLink]="['/add-hero']" style="color: white; text-decoration: none; transition: all 0.3s; padding: 8px 12px; border-radius: 8px; background: linear-gradient(135deg, #4caf50, #2e7d32);" onmouseover="this.style.transform='scale(1.05)';" onmouseout="this.style.transform='scale(1)';">➕ Nuevo Héroe</a>
+    </ng-container>
+  </div>
+  
+  <div *ngIf="auth.isLoggedIn()" style="display: flex; gap: 15px; align-items: center;">
+    <span style="color: #ffeb3b; font-weight: bold; background: rgba(0,0,0,0.3); padding: 8px 15px; border-radius: 20px;">👤 {{ auth.currentUser()?.nombre }}</span>
+    <button (click)="logout()" style="background: linear-gradient(135deg, #f44336, #d32f2f); color: white; border: none; padding: 8px 16px; border-radius: 25px; cursor: pointer; font-weight: bold; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.05)';" onmouseout="this.style.transform='scale(1)';">
+      🚪 Cerrar Sesión
+    </button>
+  </div>
+</nav>
+
+<div style="padding: 40px 20px; min-height: calc(100vh - 160px);">
+  <router-outlet></router-outlet>
+</div>
+
+<footer style="background: rgba(15, 12, 41, 0.95); backdrop-filter: blur(10px); text-align: center; padding: 20px; margin-top: 40px; border-top: 1px solid #ff9800;">
+  <p style="color: #aaa;">&copy; 2025 Superhero Project - Desarrollado con Angular &amp; Knex.js</p>
+  <p style="color: #666; font-size: 0.8rem; margin-top: 8px;">⚡ "Con grandes poderes vienen grandes responsabilidades"</p>
+</footer>
